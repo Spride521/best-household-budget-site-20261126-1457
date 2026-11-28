@@ -48,13 +48,18 @@ export function dashboardView() {
   <section class="hero">
     <p class="eyebrow">${escapeHtml(HOUSEHOLD.month)} · ${escapeHtml(HOUSEHOLD.members)}</p>
     <h1>November at a glance</h1>
-    <p class="lede">The Riveras have spent ${money(spent)} of ${money(income)} earned this month, moved ${money(state.savingsMoved)} to savings, and still have <strong>${money(left)}</strong> left to spend.</p>
+    <p class="lede">The Riveras have spent ${money(spent)} of ${money(income)} earned this month, and moved ${money(state.savingsMoved)} to savings.</p>
+    <div class="closing">
+      <span class="closing-label">Left to spend</span>
+      <span class="closing-value">${money(left)}</span>
+      <span class="closing-note">Two days left in the month — the page closes on the 30th.</span>
+    </div>
   </section>
-  <section class="stat-grid" aria-label="Month totals">
+  <section class="stat-strip" aria-label="Month totals">
     <div class="stat"><span class="stat-label">Income</span><span class="stat-value">${money(income)}</span><span class="stat-note">Two salaries, paid Nov 1</span></div>
-    <div class="stat"><span class="stat-label">Spent</span><span class="stat-value">${money(spent)}</span><span class="stat-note">${moneyWhole(totalBudgeted())} budgeted across ${CATEGORIES.length} categories</span></div>
+    <div class="stat"><span class="stat-label">Spent</span><span class="stat-value">${money(spent)}</span><span class="stat-note">${moneyWhole(totalBudgeted())} budgeted · ${CATEGORIES.length} categories</span></div>
     <div class="stat"><span class="stat-label">To savings</span><span class="stat-value">${money(state.savingsMoved)}</span><span class="stat-note">${moneyWhole(SAVINGS_PLAN.monthly)} planned each month</span></div>
-    <div class="stat highlight"><span class="stat-label">Left to spend</span><span class="stat-value">${money(left)}</span><span class="stat-note">Two days left in the month</span></div>
+    <div class="stat"><span class="stat-label">Budgeted</span><span class="stat-value">${money(totalBudgeted())}</span><span class="stat-note">${money(totalBudgeted() - spent)} left across the plan</span></div>
   </section>
   <div class="two-col">
     <section class="card" aria-label="Where the money went">
@@ -101,7 +106,7 @@ export function transactionsView(filter) {
     <form id="add-tx" class="add-form" action="#/transactions">
       <h2>Add spending</h2>
       <label>What was it for?<input name="payee" type="text" required maxlength="80" placeholder="e.g. Whole Foods Market" autocomplete="off"></label>
-      <label>Category<select name="category">${CATEGORIES.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}</select></label>
+      <label>Category<select name="category">${CATEGORIES.map((c) => `<option value="${c.id}" ${c.id === 'groceries' ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}</select></label>
       <label>Amount ($)<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" inputmode="decimal"></label>
       <button type="submit" class="btn">Add to the ledger</button>
       <p class="form-note" id="add-tx-note" role="status"></p>
@@ -213,6 +218,7 @@ export function reportsView() {
       <table class="report-table">
         <thead><tr><th>Category</th><th>Budget</th><th>Spent</th><th>Left</th></tr></thead>
         <tbody>${rows.map((r) => `<tr><td><span class="dot" style="background:${r.color}"></span> ${escapeHtml(r.name)}</td><td>${money(r.budget)}</td><td>${money(r.spent)}</td><td class="${r.left < 0 ? 'over-text' : ''}">${money(r.left)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td>Total</td><td>${money(totalBudgeted())}</td><td>${money(spent)}</td><td>${money(totalBudgeted() - spent)}</td></tr></tfoot>
       </table>
     </section>
     <section class="card">

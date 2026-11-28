@@ -59,7 +59,7 @@ export function monthBars(history, width, height) {
       const hgt = (h.spent / max) * innerH;
       const y = pad.top + innerH - hgt;
       const hot = i === history.length - 1;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${hgt.toFixed(1)}" rx="6" fill="${hot ? '#c96f3f' : '#2e6b4f'}" opacity="${hot ? 1 : 0.82}"><title>${h.month}: $${h.spent.toLocaleString('en-US')}</title></rect><text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" class="bar-value">$${h.spent.toLocaleString('en-US')}</text><text x="${(x + barW / 2).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" class="bar-label">${h.month}</text>`;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${hgt.toFixed(1)}" rx="6" fill="${hot ? '#b3402e' : '#2e5f8a'}" opacity="${hot ? 1 : 0.82}"><title>${h.month}: $${h.spent.toLocaleString('en-US')}</title></rect><text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" class="bar-value">$${h.spent.toLocaleString('en-US')}</text><text x="${(x + barW / 2).toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" class="bar-label">${h.month}</text>`;
     })
     .join('');
   return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Spending by month, June to November 2026">${bars}</svg>`;
